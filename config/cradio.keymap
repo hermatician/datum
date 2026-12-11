@@ -85,6 +85,26 @@
     };
 
     macros {
+        // Danish dead keys: send the key, then Space, so the character
+        // appears immediately instead of waiting for the next key.
+        dk_grave: dead_grave {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(EQUAL) &kp SPACE>;   // `
+        };
+
+        dk_tilde: dead_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RA(RBKT) &kp SPACE>;    // ~
+        };
+
+        dk_caret: dead_caret {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(RBKT) &kp SPACE>;    // ^
+        };
+
         unstick: unstick {
             compatible = "zmk,behavior-macro";
             label = "ZM_unstick";
@@ -137,7 +157,7 @@
             bindings = <
                 &kp N1   &kp N2    &kp N3   &kp N4   &kp N5        &kp N6    &kp N7    &kp N8     &kp N9     &kp N0
                 &kp TAB  &kp HOME  &kp UP   &kp END  &kp PG_UP     &kp BSPC  &kp LEFT  &kp DOWN   &kp RIGHT  &kp DEL
-                &kp ESC  &trans    &trans   &trans   &kp PG_DN     &trans    &trans    &kp LS(RBKT)  &trans     &kp RET
+                &kp ESC  &trans    &trans   &trans   &kp PG_DN     &trans    &trans    &dk_caret     &trans     &kp RET
                                             &trans   &trans        &trans    &trans
             >;
         };
@@ -152,13 +172,14 @@
         //   |  = RA(EQUAL)       ~  = RA(RBKT)        <  = NON_US_BSLH
         //   >  = LS(NON_US_BSLH) "  = LS(N2)          ?  = LS(MINUS)
         //   -  = FSLH            _  = LS(FSLH)        +  = MINUS
-        //   *  = LS(RBKT)        =  = LS(N0)          `  = LS(EQUAL)
+        //   *  = LS(BSLH)        =  = LS(N0)          `  = LS(EQUAL) (dead)
+        //   ^  = LS(RBKT) (dead) ~ = RA(RBKT) (dead) -> use &dk_* macros
         sym_layer {
             label = "SYM";
             bindings = <
                 &kp EXCL            &kp LS(N2)          &kp LS(N3)          &kp RA(N4)          &kp PRCNT               &kp LS(N6)          &kp LS(N7)          &kp LS(N8)          &kp LS(N9)          &kp LS(N0)
-                &kp LS(EQUAL)       &kp FSLH            &kp MINUS           &kp RA(N8)          &kp RA(N7)              &kp RA(N0)          &kp RA(N9)          &kp LS(FSLH)        &kp RA(EQUAL)       &kp LS(BSLH)
-                &kp RA(RBKT)        &kp RA(NON_US_BSLH) &kp NON_US_BSLH     &kp LS(NON_US_BSLH) &kp LS(MINUS)           &kp BSLH            &kp LS(DOT)         &kp LS(COMMA)       &kp DOT             &kp RA(N2)
+                &dk_grave           &kp FSLH            &kp MINUS           &kp RA(N8)          &kp RA(N7)              &kp RA(N0)          &kp RA(N9)          &kp LS(FSLH)        &kp RA(EQUAL)       &kp LS(BSLH)
+                &dk_tilde           &kp RA(NON_US_BSLH) &kp NON_US_BSLH     &kp LS(NON_US_BSLH) &kp LS(MINUS)           &kp BSLH            &kp LS(DOT)         &kp LS(COMMA)       &kp DOT             &kp RA(N2)
                                                                              &trans              &trans                  &trans              &trans
             >;
         };
